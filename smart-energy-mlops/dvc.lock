@@ -1,0 +1,94 @@
+schema: '2.0'
+stages:
+  preprocess_data:
+    cmd: python src/preprocess.py
+    deps:
+    - path: data/raw/energy_data.csv
+      hash: md5
+      md5: 1a13645d292975068f6a1496b505c8a6
+      size: 5284792
+    - path: src/preprocess.py
+      hash: md5
+      md5: f49d5c9391703cafdbe8fc542b4392a9
+      size: 8583
+    outs:
+    - path: data/processed/X_test.csv
+      hash: md5
+      md5: 4c6bb261951ad6796d1d7ce40e668918
+      size: 783690
+    - path: data/processed/X_train.csv
+      hash: md5
+      md5: a8610f1d542d3d43f190c87e4eeb170f
+      size: 3132964
+    - path: data/processed/test.csv
+      hash: md5
+      md5: 5ffa338455687579049cd5a4a6479c13
+      size: 885197
+    - path: data/processed/train.csv
+      hash: md5
+      md5: ffaad6261a67cf61d4148adbff73661a
+      size: 3539171
+    - path: data/processed/y_test.csv
+      hash: md5
+      md5: 9d2c5850d836ab4940c0ba48c5d14f81
+      size: 118748
+    - path: data/processed/y_train.csv
+      hash: md5
+      md5: 722af316d46cc31f9dc991d57cda2841
+      size: 475164
+  model_training:
+    cmd: python src/train.py
+    deps:
+    - path: data/processed/X_train.csv
+      hash: md5
+      md5: a8610f1d542d3d43f190c87e4eeb170f
+      size: 3132964
+    - path: data/processed/y_train.csv
+      hash: md5
+      md5: 722af316d46cc31f9dc991d57cda2841
+      size: 475164
+    - path: src/train.py
+      hash: md5
+      md5: 4032c28c56dc11aac2a12180ffeb55b3
+      size: 6520
+    outs:
+    - path: metrics/train_metrics.json
+      hash: md5
+      md5: efac909f83e358b6cf5e2bd584e60584
+      size: 101
+    - path: model/random_forest_model.pkl
+      hash: md5
+      md5: 330068c4ad462d05d3f9fec0c8fb57e7
+      size: 626822001
+  model_evaluation:
+    cmd: python src/evaluate.py
+    deps:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: 5ffa338455687579049cd5a4a6479c13
+      size: 885197
+    - path: model/random_forest_model.pkl
+      hash: md5
+      md5: 330068c4ad462d05d3f9fec0c8fb57e7
+      size: 626822001
+    - path: src/evaluate.py
+      hash: md5
+      md5: 979739997ee65ea7a51ad8a6cc370147
+      size: 9903
+    outs:
+    - path: metrics/test_metrics.json
+      hash: md5
+      md5: 19b37bb10ae26f26e6ef721301b4ace9
+      size: 100
+    - path: plots/feature_importance.png
+      hash: md5
+      md5: c08a12aaa1271dc13bf3e6511c3f1eae
+      size: 218196
+    - path: plots/predictions_vs_actual.png
+      hash: md5
+      md5: 288b38e7324a682cddca8f419b42a29c
+      size: 1749908
+    - path: plots/residuals_histogram.png
+      hash: md5
+      md5: e5ac3aebfddcbd4e5c014bc08eef2d2e
+      size: 120685

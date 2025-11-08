@@ -1,0 +1,35 @@
+stages:
+  preprocess_data:
+    cmd: python src/preprocess.py
+    deps:
+      - data/raw/energy_data.csv
+      - src/preprocess.py
+    outs:
+      - data/processed/X_train.csv
+      - data/processed/X_test.csv
+      - data/processed/y_train.csv
+      - data/processed/y_test.csv
+      - data/processed/train.csv
+      - data/processed/test.csv
+
+  model_training:
+    cmd: python src/train.py
+    deps:
+      - data/processed/X_train.csv
+      - data/processed/y_train.csv
+      - src/train.py
+    outs:
+      - model/random_forest_model.pkl
+      - metrics/train_metrics.json
+
+  model_evaluation:
+    cmd: python src/evaluate.py
+    deps:
+      - model/random_forest_model.pkl
+      - data/processed/test.csv
+      - src/evaluate.py
+    outs:
+      - metrics/test_metrics.json
+      - plots/feature_importance.png
+      - plots/predictions_vs_actual.png
+      - plots/residuals_histogram.png
